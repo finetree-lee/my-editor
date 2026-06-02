@@ -150,7 +150,7 @@ const Toolbar = ({ onOpenSignup }) => {
         if (buttonTitle === 'Preview') setPreviewOpen(true);
         if (buttonTitle === 'Undo' && canUndo) dispatch(undo());
         if (buttonTitle === 'Redo' && canRedo) dispatch(redo());
-        if (buttonTitle === 'Grid settings') onOpenSignup();
+        if (buttonTitle === 'join') onOpenSignup();
       }}
     >
       <button className="primary-action" onClick={() => dispatch(clearCanvas())} type="button">
@@ -163,7 +163,7 @@ const Toolbar = ({ onOpenSignup }) => {
       <ToolButton title="Undo">↶ Undo</ToolButton>
       <ToolButton title="Redo">↷ Redo</ToolButton>
       <div className="toolbar-divider" />
-      <ToolButton title="Grid settings">▦ Grid Settings</ToolButton>
+      <ToolButton title="join">▦ 회원가입</ToolButton>
       <ToolButton title="Export code">⇧ Export Code</ToolButton>
       <span className="save-status">Last Saved: {lastSavedAt}</span>
     </div>
