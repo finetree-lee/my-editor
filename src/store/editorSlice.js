@@ -7,6 +7,7 @@ const componentDefaults = {
     width: 260,
     height: 128,
     fontSize: 14,
+    fontFamily: "'Segoe UI', Arial, sans-serif",
     color: '#1f2937',
     background: '#ffffff',
     borderColor: '#2384a0',

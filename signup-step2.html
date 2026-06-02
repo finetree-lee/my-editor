@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>회원가입 2단계</title>
+  </head>
+  <body>
+    <main class="signup-shell" id="signup-root" data-step="2">
+      <section class="signup-card">
+        <div class="signup-progress" aria-label="회원가입 단계">
+          <span>1</span>
+          <span class="is-current">2</span>
+          <span>3</span>
+        </div>
+
+        <form class="signup-page" data-signup-form data-next-step="3">
+          <h1>회원가입</h1>
+          <h2>개인정보 입력</h2>
+          <label class="signup-field">
+            <span>이름 *</span>
+            <input name="name" required />
+          </label>
+          <label class="signup-field">
+            <span>이메일</span>
+            <input name="email" type="email" />
+          </label>
+          <label class="signup-field">
+            <span>전화번호</span>
+            <input name="phone" />
+          </label>
+          <label class="signup-field">
+            <span>자기소개</span>
+            <textarea data-count-target="bioCount" maxlength="100" name="bio"></textarea>
+            <em><span id="bioCount">0</span>/100</em>
+          </label>
+          <div class="signup-actions">
+            <button class="secondary-action" data-prev-step="1" type="button">이전</button>
+            <button data-next-button type="submit" disabled>다음</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/signupMain.jsx"></script>
+  </body>
+</html>

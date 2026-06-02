@@ -3,6 +3,19 @@ import { updateComponentProps } from '../store/editorSlice';
 
 const alignments = ['left', 'center', 'right', 'justify'];
 
+const fontFamilies = [
+  { label: 'Segoe UI', value: "'Segoe UI', Arial, sans-serif" },
+  { label: 'Malgun Gothic', value: "'Malgun Gothic', 'Segoe UI', sans-serif" },
+  { label: 'Noto Sans KR', value: "'Noto Sans KR', 'Malgun Gothic', sans-serif" },
+  { label: 'Arial', value: 'Arial, Helvetica, sans-serif' },
+  { label: 'Georgia', value: 'Georgia, serif' },
+  { label: 'Times New Roman', value: "'Times New Roman', Times, serif" },
+  { label: 'Courier New', value: "'Courier New', Courier, monospace" },
+  { label: 'Verdana', value: 'Verdana, Geneva, sans-serif' },
+];
+
+const defaultFontFamily = fontFamilies[0].value;
+
 const Field = ({ label, children }) => (
   <label className="property-field">
     <span>{label}</span>
@@ -41,12 +54,16 @@ const PropertyPanel = () => {
               <input value={component.props.content} onChange={(event) => update({ content: event.target.value })} />
             </Field>
             <Field label="Font">
-              <select value={component.props.label} onChange={(event) => update({ label: event.target.value })}>
-                <option>Text Block</option>
-                <option>Button</option>
-                <option>Chart</option>
-                <option>Navigation</option>
-                <option>Form</option>
+              <select
+                value={component.props.fontFamily || defaultFontFamily}
+                onChange={(event) => update({ fontFamily: event.target.value })}
+                style={{ fontFamily: component.props.fontFamily || defaultFontFamily }}
+              >
+                {fontFamilies.map((font) => (
+                  <option key={font.value} value={font.value} style={{ fontFamily: font.value }}>
+                    {font.label}
+                  </option>
+                ))}
               </select>
             </Field>
             <Field label="Size">

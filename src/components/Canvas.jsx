@@ -146,6 +146,7 @@ const CanvasComponentView = ({
         padding: component.props.padding,
         textAlign: component.props.align,
         fontSize: component.props.fontSize,
+        fontFamily: component.props.fontFamily,
         opacity: isDragging ? 0.82 : 1,
         boxShadow: shadow ? `0 ${shadow}px ${shadow * 2}px rgba(35, 71, 91, 0.16)` : 'none',
       }}

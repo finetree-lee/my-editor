@@ -10,7 +10,6 @@ import {
   componentDefaults,
   deleteSelectedComponent,
   redo,
-  setViewMode,
   undo,
   updateComponentPosition,
 } from './store/editorSlice';
@@ -135,9 +134,9 @@ const PreviewModal = ({ onClose }) => {
   );
 };
 
-const Toolbar = () => {
+const Toolbar = ({ onOpenSignup }) => {
   const dispatch = useDispatch();
-  const { mode, lastSavedAt } = useSelector((state) => state.editor.canvas);
+  const { lastSavedAt } = useSelector((state) => state.editor.canvas);
   const canUndo = useSelector((state) => state.editor.history.past.length > 0);
   const canRedo = useSelector((state) => state.editor.history.future.length > 0);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -151,6 +150,7 @@ const Toolbar = () => {
         if (buttonTitle === 'Preview') setPreviewOpen(true);
         if (buttonTitle === 'Undo' && canUndo) dispatch(undo());
         if (buttonTitle === 'Redo' && canRedo) dispatch(redo());
+        if (buttonTitle === 'Grid settings') onOpenSignup();
       }}
     >
       <button className="primary-action" onClick={() => dispatch(clearCanvas())} type="button">
@@ -164,18 +164,6 @@ const Toolbar = () => {
       <ToolButton title="Redo">↷ Redo</ToolButton>
       <div className="toolbar-divider" />
       <ToolButton title="Grid settings">▦ Grid Settings</ToolButton>
-      <div className="segmented-control" aria-label="View mode">
-        {['Desktop', 'Mobile'].map((item) => (
-          <button
-            className={mode === item ? 'is-selected' : ''}
-            key={item}
-            onClick={() => dispatch(setViewMode(item))}
-            type="button"
-          >
-            {item}
-          </button>
-        ))}
-      </div>
       <ToolButton title="Export code">⇧ Export Code</ToolButton>
       <span className="save-status">Last Saved: {lastSavedAt}</span>
     </div>
@@ -247,12 +235,16 @@ const App = () => {
     setActiveType(null);
   };
 
+  const openSignup = () => {
+    window.location.href = '/signup-step1.html';
+  };
+
   return (
     <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd} onDragCancel={() => setActiveType(null)}>
       <div className="editor-shell">
         <ComponentLibrary />
         <main className="workspace-panel">
-          <Toolbar />
+          <Toolbar onOpenSignup={openSignup} />
           <Canvas />
         </main>
         <PropertyPanel />
