@@ -22,6 +22,8 @@ const componentDefaults = {
   Image: {
     label: 'Image',
     content: 'Image',
+    imageSrc: '',
+    imageName: '',
     width: 180,
     height: 110,
     fontSize: 14,

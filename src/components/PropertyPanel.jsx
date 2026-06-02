@@ -34,6 +34,20 @@ const PropertyPanel = () => {
     }
   };
 
+  const handleImageUpload = (event) => {
+    const file = event.target.files?.[0];
+    if (!file || !component) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      update({
+        imageName: file.name,
+        imageSrc: reader.result,
+      });
+    };
+    reader.readAsDataURL(file);
+  };
+
   return (
     <aside className="property-panel">
       <div className="property-header">
@@ -48,6 +62,24 @@ const PropertyPanel = () => {
         </div>
       ) : (
         <>
+          {component.type === 'Image' ? (
+            <section className="property-section">
+              <h3>Image Properties</h3>
+              <Field label="Upload">
+                <input accept="image/*" type="file" onChange={handleImageUpload} />
+              </Field>
+              {component.props.imageSrc ? (
+                <div className="image-upload-preview">
+                  <img src={component.props.imageSrc} alt={component.props.imageName || 'Uploaded preview'} />
+                  <span>{component.props.imageName || 'Uploaded image'}</span>
+                  <button type="button" onClick={() => update({ imageName: '', imageSrc: '' })}>
+                    Remove
+                  </button>
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+
           <section className="property-section">
             <h3>Text Properties</h3>
             <Field label="Text">

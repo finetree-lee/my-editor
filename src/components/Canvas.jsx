@@ -72,12 +72,18 @@ const PalettePreview = () => (
   </div>
 );
 
-const ImagePreview = () => (
+const ImagePreview = ({ component }) => {
+  if (component.props.imageSrc) {
+    return <img className="uploaded-image" src={component.props.imageSrc} alt={component.props.imageName || component.props.label} />;
+  }
+
+  return (
   <div className="image-preview" aria-hidden="true">
     <span className="sun" />
     <span className="mountain" />
   </div>
-);
+  );
+};
 
 const LayoutPreview = ({ type }) => (
   <div className={`layout-preview layout-${type.toLowerCase()}`} aria-hidden="true">
@@ -92,7 +98,7 @@ const renderContent = (component) => {
   if (component.type === 'Table') return <TablePreview />;
   if (component.type === 'Form') return <FormPreview />;
   if (component.type === 'ColorPicker') return <PalettePreview />;
-  if (component.type === 'Image') return <ImagePreview />;
+  if (component.type === 'Image') return <ImagePreview component={component} />;
   if (component.type === 'Button') return <span className="button-content">{component.props.content}</span>;
   if (component.type === 'Row' || component.type === 'Column') return <LayoutPreview type={component.type} />;
   if (component.type === 'Metric') {
