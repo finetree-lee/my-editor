@@ -191,6 +191,24 @@ const componentDefaults = {
     eventName: 'onChange',
     eventHandler: 'setThemeColor',
   },
+  DataList: {
+    label: 'Data List',
+    content: 'Data List',
+    items: [],
+    width: 260,
+    height: 188,
+    fontSize: 13,
+    color: '#1f2937',
+    background: '#ffffff',
+    borderColor: '#2384a0',
+    borderWidth: 1,
+    radius: 4,
+    padding: 10,
+    shadow: 0,
+    align: 'left',
+    eventName: 'onItemClick',
+    eventHandler: 'showItemDetail',
+  }
 };
 
 const initialState = {
@@ -271,12 +289,12 @@ const pushHistory = (state) => {
   state.history.future = [];
 };
 
-const createComponent = ({ type, x = 80, y = 80 }) => ({
+const createComponent = ({ type, x = 80, y = 80, props = {} }) => ({
   id: nanoid(),
   type,
   x,
   y,
-  props: { ...(componentDefaults[type] || componentDefaults.Text) },
+  props: { ...(componentDefaults[type] || componentDefaults.Text), ...props },
 });
 
 const editorSlice = createSlice({

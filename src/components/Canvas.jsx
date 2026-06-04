@@ -72,6 +72,24 @@ const PalettePreview = () => (
   </div>
 );
 
+const DataListPreview = ({ items = [] }) => (
+  <div className="data-list-preview">
+    <strong>Data List</strong>
+    {items.length > 0 ? (
+      <ul>
+        {items.map((item) => (
+          <li key={item.id}>
+            <span>{item.title}</span>
+            <small>{item.description}</small>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>목록 데이터가 없습니다.</p>
+    )}
+  </div>
+);
+
 const ImagePreview = ({ component }) => {
   if (component.props.imageSrc) {
     return <img className="uploaded-image" src={component.props.imageSrc} alt={component.props.imageName || component.props.label} />;
@@ -98,6 +116,7 @@ const renderContent = (component) => {
   if (component.type === 'Table') return <TablePreview />;
   if (component.type === 'Form') return <FormPreview />;
   if (component.type === 'ColorPicker') return <PalettePreview />;
+  if (component.type === 'DataList') return <DataListPreview items={component.props.items} />;
   if (component.type === 'Image') return <ImagePreview component={component} />;
   if (component.type === 'Button') return <span className="button-content">{component.props.content}</span>;
   if (component.type === 'Row' || component.type === 'Column') return <LayoutPreview type={component.type} />;

@@ -39,9 +39,32 @@ const groups = [
       { type: 'Chart', icon: '▥', badge: 'DSD' },
       { type: 'Metric', icon: '◔', badge: 'DSO' },
       { type: 'ColorPicker', icon: '◉', badge: 'DSD' },
+      { type: 'DataList', icon: '◉', badge: 'DSD' },
     ],
   },
 ];
+
+const fallbackDataListItems = [
+  { id: 1, title: '김민준', description: 'Seoul Office' },
+  { id: 2, title: '이서연', description: 'Digital Banking' },
+  { id: 3, title: '박지훈', description: 'Customer Success' },
+];
+
+const fetchDataListItems = async () => {
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!response.ok) throw new Error('Failed to load data list');
+    const users = await response.json();
+
+    return users.slice(0, 5).map((user) => ({
+      id: user.id,
+      title: user.name,
+      description: user.email,
+    }));
+  } catch {
+    return fallbackDataListItems;
+  }
+};
 
 const ToolButton = ({ children, onClick, active = false, disabled = false, title }) => (
   <button
@@ -58,6 +81,7 @@ const ToolButton = ({ children, onClick, active = false, disabled = false, title
 const ComponentTile = ({ item }) => {
   const dispatch = useDispatch();
   const componentCount = useSelector((state) => state.editor.canvasComponents.length);
+  const [isLoading, setIsLoading] = useState(false);
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: `library-${item.type}`,
     data: { type: item.type, from: 'library' },
@@ -70,10 +94,33 @@ const ComponentTile = ({ item }) => {
   return (
     <button
       ref={setNodeRef}
-      className={isDragging ? 'component-tile is-dragging' : 'component-tile'}
-      onClick={() => {
+      className={[
+        'component-tile',
+        isDragging ? 'is-dragging' : '',
+        isLoading ? 'is-loading' : '',
+      ].filter(Boolean).join(' ')}
+      disabled={isLoading}
+      onClick={async () => {
         const offset = (componentCount % 8) * 18;
-        dispatch(addComponent({ type: item.type, x: 96 + offset, y: 132 + offset }));
+        const componentPayload = { type: item.type, x: 96 + offset, y: 132 + offset };
+
+        if (item.type === 'DataList') {
+          setIsLoading(true);
+          const items = await fetchDataListItems();
+          setIsLoading(false);
+          dispatch(
+            addComponent({
+              ...componentPayload,
+              props: {
+                content: `총 ${items.length}건의 사용자 목록`,
+                items,
+              },
+            }),
+          );
+          return;
+        }
+
+        dispatch(addComponent(componentPayload));
       }}
       style={style}
       type="button"
@@ -82,7 +129,7 @@ const ComponentTile = ({ item }) => {
     >
       <span className="tile-badge">{item.badge}</span>
       <span className={`tile-icon tile-icon-${item.type.toLowerCase()}`}>{item.icon}</span>
-      <span className="tile-label">{componentDefaults[item.type].label}</span>
+      <span className="tile-label">{isLoading ? 'Loading...' : componentDefaults[item.type].label}</span>
     </button>
   );
 };

@@ -90,6 +90,11 @@ button {
   opacity: 0.5;
 }
 
+.component-tile.is-loading {
+  cursor: progress;
+  opacity: 0.72;
+}
+
 .tile-badge {
   position: absolute;
   top: 4px;
@@ -526,8 +531,57 @@ button {
 .palette-preview,
 .image-preview,
 .layout-preview,
-.metric-preview {
+.metric-preview,
+.data-list-preview {
   width: 100%;
+}
+
+.data-list-preview {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.data-list-preview strong {
+  color: #13262e;
+  font-size: 13px;
+}
+
+.data-list-preview ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.data-list-preview li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid #d6e5e9;
+  border-radius: 4px;
+  background: #f7fbfc;
+  text-align: left;
+}
+
+.data-list-preview span,
+.data-list-preview small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-list-preview span {
+  color: #10232c;
+  font-weight: 800;
+}
+
+.data-list-preview small {
+  color: #53666f;
+  font-size: 11px;
 }
 
 .table-preview {
