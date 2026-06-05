@@ -198,6 +198,7 @@ const Toolbar = ({ onOpenSignup }) => {
         if (buttonTitle === 'Undo' && canUndo) dispatch(undo());
         if (buttonTitle === 'Redo' && canRedo) dispatch(redo());
         if (buttonTitle === 'join') onOpenSignup();
+        if (buttonTitle === 'Excel') window.open('/excel.html', '_blank', 'noopener,noreferrer');
       }}
     >
       <button className="primary-action" onClick={() => dispatch(clearCanvas())} type="button">
@@ -205,6 +206,7 @@ const Toolbar = ({ onOpenSignup }) => {
         Add Section
       </button>
       <div className="toolbar-spacer" />
+      <ToolButton title="Excel">Excel upload</ToolButton>
       <ToolButton title="Save">▣ Save</ToolButton>
       <ToolButton title="Preview">◉ Preview</ToolButton>
       <ToolButton title="Undo">↶ Undo</ToolButton>

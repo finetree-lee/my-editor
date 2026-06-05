@@ -15,6 +15,7 @@ export default defineConfig({
         signupStep1: resolve(rootDir, 'signup-step1.html'),
         signupStep2: resolve(rootDir, 'signup-step2.html'),
         signupStep3: resolve(rootDir, 'signup-step3.html'),
+        excel: resolve(rootDir, 'excel.html'),
       },
     },
   },
